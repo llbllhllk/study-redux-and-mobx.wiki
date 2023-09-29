@@ -38,9 +38,9 @@ const ADD_POST = 'ADD_POST'
 const postReducer = (prevState = initialState, action) => {
   switch (action.type) {
     case ADD_POST:
-			return [...prevState, action.data]
+      return [...prevState, action.data]
     default:
-			return prevState
+      return prevState
     }
 }
 

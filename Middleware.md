@@ -90,3 +90,24 @@ const logInFailure = error => {
   }
 }
 ```
+
+<br />
+
+
+### redux-devtools-extension
+
+- action history를 통해 타임머신 기능과 디버깅을 간편하게 할 수 있는 extension이다.
+- 외부에서 데이터 구조를 들여다 볼 수 있으므로 dev dependency로 설치한다.
+    
+    `npm i redux-devtools-extension --save-dev`
+    
+- devtools는 synchronous action만 확인할 수 있다.
+- `composeWithDevTools`를 통해 `compose`를 대체한다.
+- 안전성을 위해 개발환경과 배포환경을 고려하여 작성한다.
+
+```javascript
+const enhancer =
+  process.env.NODE_ENV === 'production'**
+    ? compose(applyMiddleware(firstMiddleware, thunkMiddleware))
+    : composeWithDevTools**(applyMiddleware(firstMiddleware, thunkMiddleware))
+```

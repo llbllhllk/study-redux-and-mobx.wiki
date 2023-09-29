@@ -16,16 +16,77 @@ const store = createStore(reducer, initialState, **enhancer**)
 ```
 <br/>
 
-- middleware는 삼단 고차함수로 구성되어 있으며 기본적으로 dispatch전과 dispatch후의 기능을 수행할 수 있다.
+- middleware는 고차함수로 구성되어 있으며 기본적으로 dispatch전과 dispatch후의 기능을 수행할 수 있다.
 
 ```javascript
 const firstMiddleware = store => next => action => {
   // ~ dispatch
   console.log(action)
 
-  next(action) // = dispatch
+  next(action) // next = dispatch
 
   // dispatch ~ reducer
   console.log(action)
+}
+```
+
+<br />
+
+### redux-thunk
+- redux에서 비동기 작업을 처리할 때 가장 많이 사용하는 middleware이다.
+- action은 기본적으로 동기이므로 객체이고 비동기는 함수이다. <br />
+action의 반환 값이 function일 경우 비동기 함수로 인지하고 action에 인자로 dispatch와 getState를 인자로 넘겨준다.
+- 인자를 받은 async action creator에서 비동기 작업을 수행하도록 비동기 action을 반환한다.
+
+```javascript
+const thunkMiddleware = store => next => action => {
+  if (typeof action === 'function') {
+    // asynchronous = function
+    return action(store.dispatch, store.getState)
+  }
+  // synchronous
+  next(action)
+}
+```
+
+```javascript
+// async action creator
+const logIn = data => {
+  return (dispatch, getState) => {
+    dispatch(logInRequest(data)) // 요청
+    try {
+      setTimeout(() => { // success
+        dispatch(
+          logInSuccess({
+            userId: 1,
+            nickname: 'kangbyeonghyeon',
+          })
+        )
+      }, 2000)
+    } catch (error) { // fail
+      dispatch(logInFailure(error))
+    }
+  }
+}
+
+const logInRequest = data => {
+  return {
+    type: 'LOG_IN_REQUEST',
+    data,
+  }
+}
+
+const logInSuccess = data => {
+  return {
+    type: 'LOG_IN_SUCCESS',
+    data,
+  }
+}
+
+const logInFailure = error => {
+  return {
+    type: 'LOG_IN_FAILURE',
+    error,
+  }
 }
 ```

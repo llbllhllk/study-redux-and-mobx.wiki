@@ -1,4 +1,4 @@
-## Middleware
+# middleware
 
 - dispatch와 reducer사이에 동작하는 것을 Middleware라고 한다.
 - 비동기를 위해 보통 `redux-thunk`, `redux-saga`를 사용한다.

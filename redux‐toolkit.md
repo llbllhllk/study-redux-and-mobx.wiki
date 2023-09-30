@@ -1,9 +1,12 @@
-## configureStore
-
+# redux-toolkit
 - redux에서 자주 쓰는 기능을 하나로 모은 라이브러리이다.
 - `npm i @reduxjs/toolkit react-redux`
 - createAction과 createReducer, devtools, thunk도 들어있고 immer도 들어있다.
 - 보통 `configureStore`, `createSlice`와 `createAsyncThunk`를 가장 많이 쓴다.
+
+<br />
+
+## configureStore
 
 ```javascript
 const store = configureStore({ reducer })

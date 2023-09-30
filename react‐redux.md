@@ -1,4 +1,4 @@
-## react-redux
+# react-redux
 
 - react와 redux를 연결하려면 `redux`와 `react-redux`를 설치하면된다.
 - `redux`폴더 안에 `reducers`, `actions`, `store.js`를 구성한다.

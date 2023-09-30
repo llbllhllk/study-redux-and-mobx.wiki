@@ -1,4 +1,4 @@
-## Redux 폴더 구조
+# Redux 폴더 구조
 
 - state에 있는 data에 따라서 action과 reducer를 나눈다.
 
